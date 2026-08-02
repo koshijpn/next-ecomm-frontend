@@ -41,9 +41,7 @@
         <figure class="mb-10">
             <img src={data.image.url} alt="" />
         </figure>
-        <button on:click={downloadImage} class="btn-cross mb-10">Download Image</button>
+        <button onclick={downloadImage} class="btn-cross mb-10">Download Image</button>
         <a href="/" onclick={() => goto(`/`)} class="btn-cross">Back to Home</a>
-         
-    </div>  
+    </div>
 </main>
-            

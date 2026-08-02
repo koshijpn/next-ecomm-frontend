@@ -1,14 +1,24 @@
 import { PUBLIC_AWS_REGION, PUBLIC_AWS_BUCKET, PUBLIC_IDENTITY_POOL_ID } from '$env/static/public';
-// import AWS from 'aws-sdk';
+import { CognitoIdentityClient } from '@aws-sdk/client-cognito-identity';
+import { S3Client } from '@aws-sdk/client-s3';
+import { fromCognitoIdentityPool } from '@aws-sdk/credential-provider-cognito-identity';
+import { Upload } from '@aws-sdk/lib-storage';
+
+const AWS_REGION_PATTERN = /^[a-z]{2}(?:-gov)?-[a-z]+-\d$/;
+
+if (!AWS_REGION_PATTERN.test(PUBLIC_AWS_REGION)) {
+  throw new Error('Invalid PUBLIC_AWS_REGION');
+}
+
+const s3Client = new S3Client({
+  region: PUBLIC_AWS_REGION,
+  credentials: fromCognitoIdentityPool({
+    client: new CognitoIdentityClient({ region: PUBLIC_AWS_REGION }),
+    identityPoolId: PUBLIC_IDENTITY_POOL_ID
+  })
+});
 
 export async function uploadMedia (file, directory = "") {
-  AWS.config.update({
-    region: PUBLIC_AWS_REGION,
-    credentials: new AWS.CognitoIdentityCredentials({
-      IdentityPoolId: PUBLIC_IDENTITY_POOL_ID
-    })
-  });
-  
   // example.jpg
   // exaple@&  => example--
   // dir = images (folder)
@@ -19,7 +29,8 @@ export async function uploadMedia (file, directory = "") {
   const fileExtention = getFileExtension(file.name) // call getFileExtension ()
   const fullKey = directoryKey + fileName + fileExtention; // images/example.jpg => url
 
-  const upload = new AWS.S3.ManagedUpload({
+  const upload = new Upload({
+    client: s3Client,
     params: {
       Bucket: PUBLIC_AWS_BUCKET,
       Key: fullKey,
@@ -28,7 +39,7 @@ export async function uploadMedia (file, directory = "") {
   });
 
   try {
-    const res = await upload.promise();
+    const res = await upload.done();
     return [file.name, res.Location];
   } catch (err) {
     return alert(`There was an error uploading your photo: ${err}`);
