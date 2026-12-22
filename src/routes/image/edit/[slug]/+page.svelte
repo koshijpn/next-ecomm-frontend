@@ -2,17 +2,11 @@
 	export let data;
 	import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
 	import { goto } from '$app/navigation';
-	import { onMount } from 'svelte';
 	import { getUserId, getTokenFromLocalStorage } from '../../../../utils/auth';
 
 	let isLoading = false;
-	let formErrors = {};
-	let user = {};
 
 	const userId = getUserId();
-
-	console.log(userId);
-	console.log(data.image);
 
 	function afterUpdateImage() {
 		goto('/');
@@ -27,10 +21,7 @@
 			filename: data.image.fileName,
 			title: evt.target['title'].value,
 			description: evt.target['description'].value,
-			url: data.image.fileUrl,
-			name: user.name,
-			email: user.email,
-			password: user.password
+			url: data.image.fileUrl
 		};
 		isLoading = true;
 
@@ -47,8 +38,7 @@
 		if (resp.status === 200) {
 			afterUpdateImage();
 		} else {
-			const res = await resp.json;
-			formErrors = res.data;
+			console.error('Error:', resp.statusText);
 		}
 		isLoading = false;
 	}
@@ -132,8 +122,7 @@
 							class="mb-10"
 							style="border-width: 0 0 2px 0;"
 							value={data.image.description}
-							required
-						/>
+							required></textarea>
 					</div>
 					<div
 						class="md:form-control md:w-full md:px-36 mt-5"

@@ -1,19 +1,15 @@
 <script>
-	import { getUserId } from '../../../../utils/auth';
+	import { isHttpUrl } from '../../../../utils/url';
 	import { goto } from '$app/navigation';
 
-	const userId = getUserId();
-	console.log(userId);
-
 	export let data;
-	console.log(data.image.UserID);
 
 	export const imageId = data.image.id; // Assuming the imageId is sent in the request body
-	console.log(imageId);
 
 	const downloadImage = () => {
 		// 画像のURLを取得
 		const imageUrl = data.image.url;
+		if (!isHttpUrl(imageUrl)) return;
 
 		// 画像をダウンロードするために <a> 要素を作成
 		const link = document.createElement('a');

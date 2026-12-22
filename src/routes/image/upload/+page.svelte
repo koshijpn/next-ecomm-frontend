@@ -1,36 +1,13 @@
 <script>
 	import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
 	import { uploadMedia } from '../../../utils/s3-uploader.js';
-	import {
-		isLoggedInStore,
-		getTokenFromLocalStorage,
-		getUserId,
-		getUserInfo,
-		showuser
-	} from '../../../utils/auth.js';
+	import { isLoggedInStore, getTokenFromLocalStorage, getUserId } from '../../../utils/auth.js';
 	import { goto } from '$app/navigation';
 
 	let isLoading = false;
 	let formErrors = {};
-	let user = {};
-
-	// ユーザー情報をロードする関数
-	async function updateUserInfo() {
-		// ユーザーがログインしているか確認
-		const loggedIn = await isLoggedInStore;
-
-		if (loggedIn) {
-			// ログインしている場合はユーザー情報を取得
-			const userData = await showuser();
-			console.log('User Data:', userData);
-
-			// ユーザー情報を更新
-			user = userData;
-		}
-	}
 
 	async function uploadImage(evt) {
-		await updateUserInfo();
 		evt.preventDefault();
 
 		const fileInput = evt.target['fileInput'];
@@ -50,13 +27,8 @@
 				filename: fileName,
 				title: evt.target['title'].value,
 				description: evt.target['description'].value,
-				url: fileUrl,
-				name: user.name,
-				email: user.email,
-				password: user.password
+				url: fileUrl
 			};
-
-			console.log(postData);
 
 			isLoading = true;
 

@@ -1,16 +1,14 @@
 <script>
-	import { getUserId, isLoggedInStore } from '../../../utils/auth';
+	import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
+	import { getUserId } from '../../../utils/auth';
 
 	const userId = getUserId();
-	console.log(userId);
 
 	export let data;
-	console.log(data.image.UserID);
 
 	export const imageId = data.image.id; // Assuming the imageId is sent in the request body
-	console.log(imageId);
 
-	const paymentUrl = 'https://next-ecomm-backend-koshijpn.fly.dev' + '/create-checkout-session';
+	const paymentUrl = PUBLIC_BACKEND_BASE_URL + '/create-checkout-session';
 
 	async function checkout(data) {
 		const imageId = data.image.id;
@@ -69,7 +67,7 @@
 				</div>
 			</div>
 		</div>
-		<div class="flex mt-10" style="justify-content: center; justify-content: space-around;">
+		<div class="flex mt-10" style="justify-content: space-around;">
 			{#if userId !== data.image.UserID}
 				<button on:click={() => checkout(data)} class="btn-cross" type="submit" id="checkout-button"
 					>Buy Now

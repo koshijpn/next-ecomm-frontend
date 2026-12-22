@@ -162,6 +162,7 @@ export async function getUserInfo() {
 export async function showuser() {
 	let userid = getUserId();
 	let user = {};
+	if (!userid) return user;
 	let url = PUBLIC_BACKEND_BASE_URL + '/users/' + userid;
 
 	const resp = await fetch(url, {
@@ -188,8 +189,6 @@ export async function updateUserInfo() {
 	if (loggedIn) {
 		// ログインしている場合はユーザー情報を取得
 		const userData = await showuser();
-		// デバッグログ
-		console.log('Setting user data:', userData);
 		// ユーザー情報を更新
 		isLoggedInStore.set(true);
 		// ユーザー情報を更新

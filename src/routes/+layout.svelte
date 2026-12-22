@@ -6,22 +6,12 @@
 
 	onMount(async () => {
 		await updateUserInfo();
-		console.log($user);
-		console.log(isLoggedInStore);
 	});
 
 	const handleLogoutClick = async () => {
 		logOut();
 		await updateUserInfo();
 	};
-
-	$: if (isLoggedInStore) {
-		async () => {
-			await updateUserInfo();
-			console.log($user);
-			console.log(isLoggedInStore);
-		};
-	}
 </script>
 
 <header

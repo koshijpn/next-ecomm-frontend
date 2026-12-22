@@ -12,7 +12,6 @@
 
 	let user = {};
 	let isLoading = false;
-	let formErrors = {};
 	const userId = getUserId();
 
 	// トップレベルでリアクティブ宣言を行う
@@ -68,7 +67,6 @@
 		isLoading = true;
 
 		const apiUrl = PUBLIC_BACKEND_BASE_URL + `/user/` + userId;
-		console.log('API URL:', apiUrl);
 
 		try {
 			const resp = await fetch(apiUrl, {
@@ -81,17 +79,15 @@
 				body: JSON.stringify(inputData)
 			});
 
-			const res = await resp.json();
 			if (resp.status === 200) {
 				await updateUserInfo();
 				await showuser();
 				afterUpdateUsername();
 			} else {
-				formErrors = res.data;
+				console.error('Error:', resp.statusText);
 			}
 		} catch (error) {
 			console.error('An error occurred:', error);
-			formErrors = { message: 'An error occurred while processing the request.' };
 		} finally {
 			isLoading = false;
 		}
