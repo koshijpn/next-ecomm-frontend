@@ -4,6 +4,8 @@
 	import { onMount } from 'svelte';
 	import { user, isLoggedInStore, logOut, updateUserInfo } from '../utils/auth';
 
+	let { children } = $props();
+
 	onMount(async () => {
 		await updateUserInfo();
 	});
@@ -55,7 +57,7 @@
 				<button
 					class="hover-line font-thin"
 					style="margin-right:10px; top: 0; bottom: 0; margin-top: auto; margin-bottom: auto; color:#fff"
-					on:click={handleLogoutClick}>Logout</button
+					onclick={handleLogoutClick}>Logout</button
 				>
 			{/if}
 		{/if}
@@ -66,4 +68,4 @@
 	{/if}
 </header>
 
-<slot />
+{@render children?.()}

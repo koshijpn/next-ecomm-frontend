@@ -1,5 +1,5 @@
 <script>
-	import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
+	import { PUBLIC_BACKEND_BASE_URL } from '$app/env/public';
 	import { onMount } from 'svelte';
 	import {
 		getUserId,
@@ -10,17 +10,9 @@
 	} from '../../../utils/auth';
 	import { goto } from '$app/navigation';
 
-	let user = {};
-	let isLoading = false;
+	let user = $state({});
+	let isLoading = $state(false);
 	const userId = getUserId();
-
-	// トップレベルでリアクティブ宣言を行う
-	$: user;
-
-	// isLoggedInStoreが変更されたときにユーザー情報を更新
-	$: if ($isLoggedInStore) {
-		updateUserInfo();
-	}
 
 	// マウント時にユーザー情報をロード
 	onMount(async () => {
@@ -28,9 +20,9 @@
 	});
 
 	// isLoggedInStoreが変更されたときにユーザー情報を更新
-	$: if ($isLoggedInStore) {
-		updateUserInfo();
-	}
+	$effect(() => {
+		if ($isLoggedInStore) updateUserInfo();
+	});
 
 	// ユーザー情報を更新する関数
 	async function updateUserInfo() {
@@ -136,7 +128,7 @@
 	<div class="p40">
 		<h1 class="text-center text-3xl font-thin display-flex align-middle mb-10">EDIT USER</h1>
 
-		<form on:submit={updateUsername}>
+		<form onsubmit={updateUsername}>
 			<div class="md:form-control md:w-full md:left md:px-36 mt-5">
 				<label class="label" for="username">
 					<span class="label-text">Username</span>
@@ -191,7 +183,7 @@
 					></div>
 				</div>
 			{:else}
-				<button class="btn-cross" on:click={deleteUser}>DELETE User</button>
+				<button class="btn-cross" onclick={deleteUser}>DELETE User</button>
 			{/if}
 		</div>
 	</div>
