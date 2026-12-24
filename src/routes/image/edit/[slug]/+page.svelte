@@ -1,10 +1,10 @@
 <script>
-	export let data;
-	import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
+	let { data } = $props();
+	import { PUBLIC_BACKEND_BASE_URL } from '$app/env/public';
 	import { goto } from '$app/navigation';
 	import { getUserId, getTokenFromLocalStorage } from '../../../../utils/auth';
 
-	let isLoading = false;
+	let isLoading = $state(false);
 
 	const userId = getUserId();
 
@@ -82,7 +82,7 @@
 		{/if}
 		{#if userId === data.image.UserID}
 			<div class="md:flex md:justify-center">
-				<form on:submit={updateImage} class="flex flex-col items-center">
+				<form onsubmit={updateImage} class="flex flex-col items-center">
 					<figure class="flex justify-center">
 						<img src={data.image.url} alt="" />
 					</figure>
@@ -149,7 +149,7 @@
 								></div>
 							</div>
 						{:else}
-							<button class="btn-cross" on:click={deleteImage}>DELETE IMAGE</button>
+							<button class="btn-cross" onclick={deleteImage}>DELETE IMAGE</button>
 						{/if}
 					</div>
 				</form>

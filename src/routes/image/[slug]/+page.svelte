@@ -1,12 +1,10 @@
 <script>
-	import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
+	import { PUBLIC_BACKEND_BASE_URL } from '$app/env/public';
 	import { getUserId } from '../../../utils/auth';
 
 	const userId = getUserId();
 
-	export let data;
-
-	export const imageId = data.image.id; // Assuming the imageId is sent in the request body
+	let { data } = $props();
 
 	const paymentUrl = PUBLIC_BACKEND_BASE_URL + '/create-checkout-session';
 
@@ -69,7 +67,7 @@
 		</div>
 		<div class="flex mt-10" style="justify-content: space-around;">
 			{#if userId !== data.image.UserID}
-				<button on:click={() => checkout(data)} class="btn-cross" type="submit" id="checkout-button"
+				<button onclick={() => checkout(data)} class="btn-cross" type="submit" id="checkout-button"
 					>Buy Now
 				</button>
 			{/if}

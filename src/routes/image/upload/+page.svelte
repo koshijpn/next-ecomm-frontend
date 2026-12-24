@@ -1,11 +1,11 @@
 <script>
-	import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
+	import { PUBLIC_BACKEND_BASE_URL } from '$app/env/public';
 	import { uploadMedia } from '../../../utils/s3-uploader.js';
 	import { isLoggedInStore, getTokenFromLocalStorage, getUserId } from '../../../utils/auth.js';
 	import { goto } from '$app/navigation';
 
-	let isLoading = false;
-	let formErrors = {};
+	let isLoading = $state(false);
+	let formErrors = $state({});
 
 	async function uploadImage(evt) {
 		evt.preventDefault();
@@ -63,7 +63,7 @@
 		<div class="p40">
 			<h1 class="text-center text-3xl font-thin align-middle mb-10">UPLOAD IMAGE</h1>
 			<div>
-				<form on:submit={uploadImage}>
+				<form onsubmit={uploadImage}>
 					<!-- Input fields for the form -->
 					<div class="form-control w-full mt-2">
 						<input type="file" name="fileInput" class="mb-10" style="border-width: 0 0 2px 0;" />

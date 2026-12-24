@@ -2,9 +2,7 @@
 	import { isHttpUrl } from '../../../../utils/url';
 	import { goto } from '$app/navigation';
 
-	export let data;
-
-	export const imageId = data.image.id; // Assuming the imageId is sent in the request body
+	let { data } = $props();
 
 	const downloadImage = () => {
 		// 画像のURLを取得
